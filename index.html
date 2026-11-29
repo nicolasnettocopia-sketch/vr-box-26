@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10091d">
+<meta name="description" content="VR BOX 26 - central de jogos e vídeos para realidade virtual.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>VR BOX 26</title>
+<style>
+:root{color-scheme:dark;--bg:#090610;--panel:#1a1028;--purple:#b56cff;--muted:#c7b8d9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#29123e 0,#090610 48%);color:#fff;font:16px system-ui,sans-serif}
+header{padding:26px 20px 18px;display:flex;align-items:center;justify-content:space-between}
+h1{margin:0;color:var(--purple);font-size:30px;letter-spacing:1px}small{color:var(--muted);letter-spacing:2px}
+main{padding:0 18px 90px;max-width:720px;margin:auto}
+.hero,.tile,.item{background:linear-gradient(145deg,#241336,#160e22);border:1px solid #4a2864;border-radius:20px;padding:18px;margin:12px 0}
+.hero h2{font-size:23px;margin:8px 0}.hero p,.muted{color:var(--muted);line-height:1.5}
+button,a.action{display:block;width:100%;border:0;border-radius:13px;padding:14px 16px;background:var(--purple);color:#10091d;font-weight:800;text-decoration:none;text-align:center;margin-top:12px;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{margin:0;min-height:130px}.tile b{display:block;margin:10px 0 5px}.tile span{font-size:13px;color:var(--muted)}
+section{margin-top:22px}h3{font-size:13px;color:var(--muted);letter-spacing:1.5px}
+.item{display:flex;align-items:center;gap:12px}.item div{flex:1}.item p{margin:4px 0 0;color:var(--muted);font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#160e22ee;border-top:1px solid #43245a;display:flex;justify-content:space-around;padding:12px}
+nav button{width:auto;margin:0;background:transparent;color:var(--muted);padding:8px 12px}
+.note{font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div><h1>VR BOX 26</h1><small>VIRTUAL REALITY HUB</small></div><div style="font-size:34px">🥽</div></header>
+<main>
+<div class="hero">
+  <small>ENTRE EM OUTRA DIMENSÃO</small>
+  <h2>Sua central de realidade virtual.</h2>
+  <p>Atalhos para jogos, vídeos 360° e recursos para usar com seu visor VR Box.</p>
+  <button onclick="document.querySelector('#explorar').scrollIntoView({behavior:'smooth'})">Explorar conteúdo</button>
+</div>
+<section>
+<h3>SUAS EXPERIÊNCIAS</h3>
+<div class="grid">
+<div class="tile">🎮<b>Jogos VR</b><span>Encontre jogos compatíveis</span></div>
+<div class="tile">🎬<b>Vídeos 360°</b><span>Conteúdo imersivo online</span></div>
+<div class="tile">🥽<b>Modo VR Box</b><span>Dicas para seu visor</span></div>
+<div class="tile">🌐<b>Central online</b><span>Atalhos em um só lugar</span></div>
+</div>
+</section>
+<section id="explorar">
+<h3>EXPLORAR ONLINE</h3>
+<div class="item"><div><b>Vídeos 360°</b><p>Pesquise vídeos VR no YouTube</p></div><a class="action" style="width:auto" href="https://www.youtube.com/results?search_query=videos+360+vr" target="_blank" rel="noopener">Abrir</a></div>
+<div class="item"><div><b>Jogos VR</b><p>Encontre jogos na Play Store</p></div><a class="action" style="width:auto" href="https://play.google.com/store/search?q=VR%20games&c=apps" target="_blank" rel="noopener">Abrir</a></div>
+<div class="item"><div><b>EnjoyTheVR</b><p>Localize a página oficial ou suporte</p></div><a class="action" style="width:auto" href="https://www.google.com/search?q=EnjoyTheVR+oficial" target="_blank" rel="noopener">Buscar</a></div>
+<div class="item"><div><b>YorckMR Lite 26</b><p>Localize informações e suporte</p></div><a class="action" style="width:auto" href="https://www.google.com/search?q=YorckMR+Lite+26+oficial" target="_blank" rel="noopener">Buscar</a></div>
+</section>
+<section>
+<h3>INSTALAR NA TELA INICIAL</h3>
+<p class="muted">Depois que esta página estiver publicada em um endereço HTTPS, abra-a no Chrome, toque no menu ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”.</p>
+<p class="note">Este protótipo não desbloqueia aplicativos expirados nem substitui licenças. A integração real depende de autorização e suporte oficial dos desenvolvedores.</p>
+</section>
+</main>
+<nav><button onclick="scrollTo({top:0,behavior:'smooth'})">⌂ Início</button><button onclick="document.querySelector('#explorar').scrollIntoView({behavior:'smooth'})">⌕ Explorar</button><button onclick="document.querySelector('section:last-child').scrollIntoView({behavior:'smooth'})">⚙ Instalar</button></nav>
+<script>
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
